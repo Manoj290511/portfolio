@@ -1,0 +1,24 @@
+{
+  "name": "interactive-ui-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Option B monorepo portfolio showcasing Angular, React, TypeScript, JavaScript, and CSS UI & motion designs.",
+  "scripts": {
+    "install:all": "npm install --prefix shell && npm install --prefix demos-react && npm install --prefix demos-angular && npm install --prefix demos-vanilla",
+    "dev:shell": "npm run dev --prefix shell",
+    "dev:react": "npm run dev --prefix demos-react",
+    "dev:angular": "npm run start --prefix demos-angular",
+    "dev:vanilla": "npm run dev --prefix demos-vanilla",
+    "dev": "concurrently -n SHELL,REACT,ANGULAR,VANILLA -c cyan,blue,red,yellow \"npm run dev:shell\" \"npm run dev:react\" \"npm run dev:angular\" \"npm run dev:vanilla\"",
+    "build:shell": "npm run build --prefix shell",
+    "build:react": "npm run build --prefix demos-react",
+    "build:angular": "npm run build --prefix demos-angular",
+    "build:vanilla": "npm run build --prefix demos-vanilla",
+    "build": "npm run build:shell && npm run build:react && npm run build:angular && npm run build:vanilla && node scripts/assemble.js",
+    "serve": "npx serve dist -l 4173"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "serve": "^13.0.4"
+  }
+}

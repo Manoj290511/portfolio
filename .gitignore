@@ -1,0 +1,9 @@
+node_modules/
+dist/
+shell/dist/
+demos-react/dist/
+demos-angular/dist/
+demos-angular/.angular/
+demos-vanilla/dist/
+.DS_Store
+*.log
